@@ -1,0 +1,6 @@
+{
+  "data_dir": "./data",
+  "port": 3219,
+  "adapters": [],
+  "allow_private_hosts": []
+}

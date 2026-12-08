@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="qav-token" content="__QAV_TOKEN__">
+<title>QAV Community</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span><strong>QAV</strong> Community <span id="edition" class="pill"></span></div>
+  <div id="ai-usage" class="muted" title="Optional bring-your-own-key model usage"></div>
+</header>
+<div class="layout">
+  <aside>
+    <h2>Projects</h2>
+    <ul id="projects" class="plain"></ul>
+    <details id="add-project">
+      <summary>Add a website</summary>
+      <form id="project-form">
+        <label>Name <input name="name" maxlength="80" placeholder="My site" required></label>
+        <label>Site URL <input name="url" type="url" placeholder="https://example.com/" required></label>
+        <label>GSC property <small>(optional)</small><input name="site_url" placeholder="sc-domain:example.com"></label>
+        <label>Service-account key path <small>(optional)</small><input name="credentials_path" placeholder="/path/to/key.json"></label>
+        <button type="submit">Add project</button>
+      </form>
+    </details>
+    <p class="muted small">Everything runs on this machine. No account, no telemetry.</p>
+  </aside>
+  <main id="main"><p class="muted">Add a website, or run <code>npm run demo</code> for a sample project.</p></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

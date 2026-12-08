@@ -1,0 +1,8 @@
+Page,Query,Clicks,Impressions,CTR,Position
+http://sample.example/watering-guide.html,how often to water houseplants,12,1800,0.67%,4.2
+http://sample.example/watering-guide.html,overwatering signs,5,600,0.83%,5.1
+http://sample.example/snake-plant-care.html,snake plant care,25,900,2.78%,6.0
+http://sample.example/repotting.html,when to repot plants,1,420,0.24%,13.4
+http://sample.example/repotting.html,repotting soil,0,130,0.00%,15.8
+http://sample.example/old-page.html,old watering notes,0,220,0.00%,17.0
+http://sample.example/,greenleaf plants,60,310,19.35%,1.1

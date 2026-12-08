@@ -1,0 +1,251 @@
+{
+  "name": "qav-community",
+  "version": "0.1.0",
+  "generated_for": "public release allowlist: only files listed here are published",
+  "license": "Apache-2.0",
+  "runtime_dependencies": [],
+  "history": "clean: single root commit, no inherited Git history",
+  "file_count": 48,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 275,
+      "sha256": "784499f4ea5adcdfb0da98695e3358882b879bfed567b80ea196e1a1a6fe7779"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 226,
+      "sha256": "7ea1384aad3fd7b339deb2687aa552c56c0aeb7b1a811bbd69a40d530c9dfa50"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 92,
+      "sha256": "7c2a508b3b7eda6cc8ca2282b5c38239ec4fc22f60395df258e7c58a812853af"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 639,
+      "sha256": "12d28af91cf3ba14680cab872f462fa128695e51b6503553fbd1c3f06a0b98c4"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1711,
+      "sha256": "0472e1a98873e4279ddd0704b966d1f539f929312c78e58ed71f187ec6dcbd41"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 754,
+      "sha256": "82d8bfdd9274fec2d7cf5bf2d8d5448829df80a04f1a6d2fd7b49159263b6130"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8231,
+      "sha256": "b300d2aac6a6b93aca9df0272b38f8a9576f94a4e188c24fd61a785d433e940b"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2520,
+      "sha256": "36fb87b78fec7c1c4bdc1cbd3b7e3e449c3fd78e82d39e862920d78d2317e0d0"
+    },
+    {
+      "path": "bin/qav.mjs",
+      "bytes": 3444,
+      "sha256": "134e964b8198084618f1fb6989a069d07bce4fc073223595a347d00770a382f9"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 4155,
+      "sha256": "6ed3173d3083d05e525d682b7512bc160cd52b850a20003b7d5a0f278f54cc1a"
+    },
+    {
+      "path": "docs/COMPARISON.md",
+      "bytes": 1867,
+      "sha256": "74529a8148ee74f5706f82d15d1d855bb5a272cc295ec0e647648442592513a5"
+    },
+    {
+      "path": "examples/sample-gsc.csv",
+      "bytes": 563,
+      "sha256": "26e197d77865fcbbbd33a5984cdb0b3a8e8aa14d1f7167b46fec5cb395ce5909"
+    },
+    {
+      "path": "examples/sample-site/index.html",
+      "bytes": 1621,
+      "sha256": "a209ef735a23e8c9fd8d1f9d0cf5cf556af50290f3cbb68a09fd54dfcd8c9be9"
+    },
+    {
+      "path": "examples/sample-site/old-page.html",
+      "bytes": 1333,
+      "sha256": "5f8605e07caaa1414a6988c87e930e790f6f422ec58372c4526ae813fb15725e"
+    },
+    {
+      "path": "examples/sample-site/private/admin.html",
+      "bytes": 1216,
+      "sha256": "da7feb9d79944f466c71d38415775e96e56f5a33dab525983bfd5e1692ff5b3f"
+    },
+    {
+      "path": "examples/sample-site/repotting.html",
+      "bytes": 606,
+      "sha256": "50966f076a59e2f097aa150971351d52ed060539439a560ca152e7799d3ee9c2"
+    },
+    {
+      "path": "examples/sample-site/robots.txt",
+      "bytes": 34,
+      "sha256": "efc4db5408347a17597d7618522f084512d5d8d9ff46135129e293e4dee3355a"
+    },
+    {
+      "path": "examples/sample-site/snake-plant-care.html",
+      "bytes": 1379,
+      "sha256": "ee21fc8e81e510e9b72a00804480875bc2725330f6d11ffc6f36e9d61f4ab060"
+    },
+    {
+      "path": "examples/sample-site/watering-guide.html",
+      "bytes": 1702,
+      "sha256": "f053ab8a3731bf844cddd9e13dbba457a0efac79bb0b892836a0359ddfe9311f"
+    },
+    {
+      "path": "package.json",
+      "bytes": 789,
+      "sha256": "b198acf228f34e5326603a018ff6a8614dcd41e132e91acf95eace334fca0d90"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 13144,
+      "sha256": "a63c2d0dea428251eb034fc869ce0e46f08db72283d1f21f0226fc7638b4e607"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 1581,
+      "sha256": "a010e1222314585615f6bf111de93e61416820806563c817ef849f9efb0116f5"
+    },
+    {
+      "path": "public/styles.css",
+      "bytes": 3686,
+      "sha256": "d32d5ef4b7022a0e8bc92e381d7d50e09f4ba8a769cbf6cddb95aaeed0fdf638"
+    },
+    {
+      "path": "qav.config.example.json",
+      "bytes": 90,
+      "sha256": "c9c2c3940db2f3056fecfd1c29500a02441a31d00149e6aa9232e0489b00d2f8"
+    },
+    {
+      "path": "src/ai.mjs",
+      "bytes": 8874,
+      "sha256": "c48988a1209a115dbe91e438fabdadec0ee9370165750c8ab7b416eefc1b8b55"
+    },
+    {
+      "path": "src/crawler.mjs",
+      "bytes": 11408,
+      "sha256": "9b7537646eebdc0b11e004f7b416660ecf219144395f8f893df1a4c9efdc9c15"
+    },
+    {
+      "path": "src/demo.mjs",
+      "bytes": 3084,
+      "sha256": "7480878b77ba914b773e2d8fdc96270a485f95217c792acb182fcf0d23b13af3"
+    },
+    {
+      "path": "src/edition.mjs",
+      "bytes": 2854,
+      "sha256": "9e24feef9deb45744fd48bdf6459e53ecbd3e5dd2b80722f3d613c034b3cde55"
+    },
+    {
+      "path": "src/evidence.mjs",
+      "bytes": 4084,
+      "sha256": "4e44ef98080ba063305bb4b801f226a1f5a06d57031b3a4aaccab754c86586ce"
+    },
+    {
+      "path": "src/gsc.mjs",
+      "bytes": 7665,
+      "sha256": "b3a5cb89ffae9951044a410ae8e634fda5f1fbe4875d544ad0c7c52b6302e1e7"
+    },
+    {
+      "path": "src/inspect.mjs",
+      "bytes": 6927,
+      "sha256": "27c9a109a6db0bb208f84acc28323fe009a8431a405492c9a1123a3e299f2ce5"
+    },
+    {
+      "path": "src/investigate.mjs",
+      "bytes": 11434,
+      "sha256": "07fc304ae73018acc2fe4a8337b799e041fd66d79dd059e1a39f4a0fd0392caa"
+    },
+    {
+      "path": "src/reason.mjs",
+      "bytes": 4641,
+      "sha256": "e141834dd9add5fb728e884d4652c761c97f7aad7ce39f909060c2c860e4fe10"
+    },
+    {
+      "path": "src/score.mjs",
+      "bytes": 8075,
+      "sha256": "d6522c716b811e2041662b0eda95e9d0c9b0baa3317fecca1ffa7f3751ee0503"
+    },
+    {
+      "path": "src/server.mjs",
+      "bytes": 11714,
+      "sha256": "f3fdb30709c8c3f6a51df3f1b96ec633e152b1f794c5e0514ee396c110c542e5"
+    },
+    {
+      "path": "src/store.mjs",
+      "bytes": 3165,
+      "sha256": "9c430ef7563011681a004b2689eb1aa505102414e0e82c9f6bd65a19adc6eae6"
+    },
+    {
+      "path": "src/util.mjs",
+      "bytes": 2943,
+      "sha256": "e4b219c879353a4f8e196b02b03ff01c8a863d2a8cd20d0b7d462482a3fc1e1e"
+    },
+    {
+      "path": "src/workflow.mjs",
+      "bytes": 6477,
+      "sha256": "3b695250216f008da3e7423a172007a1680e1fe8dd82b8ec52c721a685357f28"
+    },
+    {
+      "path": "test/ai.test.mjs",
+      "bytes": 8151,
+      "sha256": "9bcdb2f0cbc59fa1a0ac6ad98f50e1fc7f0b935c15db92a8bbcdbdcee05f3b2d"
+    },
+    {
+      "path": "test/core.test.mjs",
+      "bytes": 8223,
+      "sha256": "6ca44978de36ccb6c035fcde5c0ed45f5470bb043928f6c79ed5a8c730b63cf0"
+    },
+    {
+      "path": "test/journey.test.mjs",
+      "bytes": 6160,
+      "sha256": "1a11fcd831adc8f3941b0951f29c7e62689455a5533dfc3ba51b85765af96fa9"
+    },
+    {
+      "path": "test/leak-guard.test.mjs",
+      "bytes": 3003,
+      "sha256": "4893fd73f30161319f49466a43024e831fd8bb2a38fdcbfe2a1a7e8384e7a5a7"
+    },
+    {
+      "path": "test/security-release.test.mjs",
+      "bytes": 4981,
+      "sha256": "074e79aee83dd9302e202a705dbe1daff774575660c0d598778df115160ca234"
+    },
+    {
+      "path": "test/security.test.mjs",
+      "bytes": 5858,
+      "sha256": "47bdc1510996771d46bad7ebeb15d3cc8f810c229cfaa7020c709a58bd3cd7ae"
+    },
+    {
+      "path": "tools/manifest.mjs",
+      "bytes": 1600,
+      "sha256": "8ffce0ab20b3f014f3994b54aab20a2fa5b2b6e0f0d7ee210b8e8b278a881bc6"
+    },
+    {
+      "path": "tools/smoke.mjs",
+      "bytes": 4376,
+      "sha256": "7d5fe85124fcc297b90bb59ab24fbd6417b649304bfafc347f90831e36f1223c"
+    },
+    {
+      "path": "tools/test-helpers.mjs",
+      "bytes": 868,
+      "sha256": "a0c381f8d6f9ecf82f5c438487dc8ab057a273a7a60fea2e5c103d50d603264d"
+    }
+  ]
+}

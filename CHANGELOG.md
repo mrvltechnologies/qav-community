@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 — 2026-12-08
+First public release.
+- Local dashboard and CLI; project registration; safe crawler (SSRF guard incl. IPv6 forms and redirects, robots.txt, size/time limits).
+- Search Console via CSV or your own service-account key.
+- Evidence packs with provenance and citation keys; deterministic scoring and diagnosis.
+- Optional bring-your-own-key model call with worst-case cost reservation and hard caps.
+- Recommendations with hash-bound approval, implemented/measured states and matched-window outcome comparison.
+- Never edits your website. JSON store with 0700/0600 permissions. Zero dependencies. Node 20+.
