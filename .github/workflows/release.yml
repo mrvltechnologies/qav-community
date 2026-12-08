@@ -116,7 +116,7 @@ jobs:
           cd release-assets/dist && sha256sum -c ../SHA256SUMS && cd ../..
           npm install -g npm@12.2.3
           # Staged publish: the trusted publisher may only stage; the maintainer approves it on npmjs.com (proof of presence).
-          npm stage publish dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
+          npm stage publish release-assets/dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
   publish-pypi:
     needs: publish-npm
     runs-on: ubuntu-latest
