@@ -8,9 +8,24 @@ It runs on your machine. No account, no cloud service, no telemetry, no database
 
 > **Status: 0.1.0, first public release.** Licensed under [Apache-2.0](LICENSE). It is early software: read [Limitations](#limitations-and-privacy) before relying on it.
 
+## Install
+
+Requires **Node.js 20 or newer**. Pick one:
+
+```sh
+npm install -g @mrvltechnologies/qav-community     # https://www.npmjs.com/package/@mrvltechnologies/qav-community
+pip install qav-community                          # https://pypi.org/project/qav-community/ (launcher; still needs Node.js)
+```
+
+Both packages carry build provenance, install no dependencies and run the same Node.js application. Then:
+
+```sh
+qav demo        # quick start below
+```
+
 ## Quick start (about two minutes, no network, no keys)
 
-Requires Node.js 20 or newer and git. There is nothing to `npm install`.
+From source instead of a package manager (needs git; nothing to install):
 
 ```sh
 git clone https://github.com/mrvltechnologies/qav-community.git

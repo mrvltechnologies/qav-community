@@ -16,5 +16,7 @@ qav --version
 If Node.js is missing or too old, `qav` stops with a clear message instead of failing obscurely. Set `QAV_NODE` to
 point at a specific `node` executable.
 
+npm users: `npm install -g @mrvltechnologies/qav-community` installs the same app.
+
 Full documentation, limits and security model: https://github.com/mrvltechnologies/qav-community
 QAV Community never edits your website. Licensed under Apache-2.0.
