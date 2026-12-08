@@ -110,12 +110,13 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - name: Publish with npm trusted publishing and provenance
+      - name: Stage with npm trusted publishing and provenance
         run: |
           set -euo pipefail
           cd release-assets && sha256sum -c SHA256SUMS --ignore-missing
-          npm install -g npm@11.6.2
-          npm publish dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
+          npm install -g npm@12.2.3
+          # Staged publish: the trusted publisher may only stage; the maintainer approves it on npmjs.com (proof of presence).
+          npm stage publish dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
   publish-pypi:
     needs: publish-npm
     runs-on: ubuntu-latest
@@ -159,7 +160,7 @@ jobs:
       - name: Verify both registries serve this version
         run: |
           set -euo pipefail
-          for i in $(seq 1 12); do
+          for i in $(seq 1 60); do
             n=$(curl -fsS "https://registry.npmjs.org/@mrvltechnologies%2fqav-community/$VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["version"], "provenance" if d.get("dist",{}).get("attestations") else "NO-PROVENANCE")' || true)
             p=$(curl -fsS "https://pypi.org/pypi/qav-community/$VERSION/json" | python3 -c 'import json,sys;print(json.load(sys.stdin)["info"]["version"])' || true)
             echo "attempt $i npm=[$n] pypi=[$p]"
