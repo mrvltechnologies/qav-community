@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 — 2026-12-08
+- If the default port 3219 is busy, QAV now uses the next free port and says so; an explicit `--port` that is busy gives a clear error. The README no longer links a fixed address.
+
 ## 0.1.1 — 2026-12-08
 Packaging release; the application is unchanged apart from `qav --version`.
 - npm package `@mrvltechnologies/qav-community` (CLI `qav`) and Python launcher `qav-community` (bundles the same Node.js app; Node.js 20+ required).

@@ -1,6 +1,6 @@
 {
   "name": "@mrvltechnologies/qav-community",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "QAV by MRVL \u2014 SEO intelligence that remembers what worked. Open source, self-hostable and optionally AI-powered.",
   "license": "Apache-2.0",
   "type": "module",

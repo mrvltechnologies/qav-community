@@ -39,7 +39,7 @@ function readJson(req) {
 
 const safeEqual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 
-export async function createApp({ dataDir, host = "127.0.0.1", port = 3219, allowPrivateHosts = [], adapters = [], plan = COMMUNITY_PLAN } = {}) {
+export async function createApp({ dataDir, host = "127.0.0.1", port = 3219, portFallback = false, allowPrivateHosts = [], adapters = [], plan = COMMUNITY_PLAN } = {}) {
   // There is no authentication, so the dashboard must never be reachable from another machine.
   if (!LOOPBACK.has(host)) throw new QavError(`Refusing to listen on ${host}: QAV Community has no authentication and binds to loopback only`, 400, "unsafe_bind");
   const running = new Set(); // one investigation per project at a time
@@ -143,10 +143,17 @@ export async function createApp({ dataDir, host = "127.0.0.1", port = 3219, allo
   };
 
   const server = http.createServer(handler);
-  await new Promise((resolve, reject) => { server.once("error", reject); server.listen(port, host, resolve); });
+  // A busy port is reported plainly. With portFallback (the default port was not chosen explicitly) the next free port is used.
+  const tryListen = (p) => new Promise((resolve, reject) => { const onError = (e) => { server.removeListener("listening", onOk); reject(e); }; const onOk = () => { server.removeListener("error", onError); resolve(); }; server.once("error", onError); server.once("listening", onOk); server.listen(p, host); });
+  for (let p = port, tries = 0; ; p++, tries++) {
+    try { await tryListen(p); break; } catch (e) {
+      if (e.code !== "EADDRINUSE") throw e;
+      if (!portFallback || port === 0 || tries >= 20) throw new QavError(`Port ${p} is already in use by another program. Choose a free port with --port, for example: --port ${p + 1}`, 400, "port_in_use");
+    }
+  }
   const actual = server.address().port;
   allowedHosts = new Set([`${host}:${actual}`, ...(host === "127.0.0.1" ? [`localhost:${actual}`] : [])].map((h) => h.toLowerCase()));
-  return { server, store, token, port: actual, host, url: `http://${host}:${actual}/`, close: () => new Promise((r) => server.close(() => r())) };
+  return { server, store, token, port: actual, requestedPort: port, host, url: `http://${host}:${actual}/`, close: () => new Promise((r) => server.close(() => r())) };
 }
 
 /** The investigation as the dashboard needs it: findings joined to their cited evidence. */

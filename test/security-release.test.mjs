@@ -75,3 +75,15 @@ test("source has no dynamic code execution, shell access or inline handlers", as
     if (f.endsWith("app.js")) assert.ok(!/innerHTML\s*=/.test(t) || /esc\(/.test(t), `${f} innerHTML without escaping`);
   }
 });
+
+test("a busy default port falls back to the next free one; a busy explicit port fails clearly", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "qav-port-"));
+  const blocker = (await import("node:net")).createServer();
+  await new Promise((r) => blocker.listen(0, "127.0.0.1", r));
+  const busy = blocker.address().port;
+  try {
+    await assert.rejects(createApp({ dataDir: dir, port: busy }), (e) => e.code === "port_in_use" && /--port/.test(e.message));
+    const app = await createApp({ dataDir: dir, port: busy, portFallback: true });
+    try { assert.notEqual(app.port, busy); assert.equal(app.requestedPort, busy); } finally { await app.close(); }
+  } finally { blocker.close(); await rm(dir, { recursive: true, force: true }); }
+});

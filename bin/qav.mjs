@@ -12,12 +12,12 @@ import { QavError, redactSecrets } from "../src/util.mjs";
 const HELP = `QAV Community — self-hosted, evidence-backed SEO intelligence
 
 Usage:
-  qav serve   [--data DIR] [--port 3219] [--config FILE] [--adapter FILE]
-  qav demo    [--data DIR] [--port 3219]      Sample site + synthetic data, no network needed
+  qav serve   [--data DIR] [--port N] [--config FILE] [--adapter FILE]
+  qav demo    [--data DIR] [--port N]      Sample site + synthetic data, no network needed
   qav inspect URL [--data DIR] [--pages 25]   Register (if new) and inspect a site from the terminal
 
 Optional model reasoning (bring your own key): set QAV_LLM_API_KEY (see README).
-The dashboard listens on 127.0.0.1 only.`;
+The dashboard listens on 127.0.0.1 only, on the first free port from 3219 unless you pass --port.`;
 
 function parseArgs(argv) {
   const out = { _: [], adapter: [] };
@@ -37,16 +37,19 @@ async function main() {
   let cfg = {};
   if (args.config) cfg = JSON.parse(await readFile(args.config, "utf8"));
   const dataDir = resolve(args.data ?? cfg.data_dir ?? "./data");
+  const explicitPort = args.port !== undefined || cfg.port !== undefined;
   const port = Number(args.port ?? cfg.port ?? 3219);
+  const portFallback = !explicitPort;
+  const portNote = (app) => (app.port !== app.requestedPort ? `\nPort ${app.requestedPort} was busy, so QAV is using ${app.port}.` : "");
   if (cmd === "serve") {
     const adapters = await loadAdapters([...(cfg.adapters ?? []), ...args.adapter]);
-    const app = await createApp({ dataDir, port, host: "127.0.0.1", adapters, allowPrivateHosts: cfg.allow_private_hosts ?? [] });
-    console.log(`QAV Community running at ${app.url}\nData: ${dataDir}\nStop with Ctrl-C.`);
+    const app = await createApp({ dataDir, port, portFallback, host: "127.0.0.1", adapters, allowPrivateHosts: cfg.allow_private_hosts ?? [] });
+    console.log(`QAV Community running at ${app.url}${portNote(app)}\nData: ${dataDir}\nStop with Ctrl-C.`);
     return;
   }
   if (cmd === "demo") {
-    const d = await startDemo({ dataDir: resolve(args.data ?? "./data-demo"), port });
-    console.log(`QAV Community demo running at ${d.app.url}\nSample site (synthetic): http://127.0.0.1:${d.site.port}/\nOpen the dashboard, select "Greenleaf (synthetic sample)" and click Inspect site.\nStop with Ctrl-C.`);
+    const d = await startDemo({ dataDir: resolve(args.data ?? "./data-demo"), port, portFallback });
+    console.log(`QAV Community demo running at ${d.app.url}${portNote(d.app)}\nSample site (synthetic): http://127.0.0.1:${d.site.port}/\nOpen the dashboard, select "Greenleaf (synthetic sample)" and click Inspect site.\nStop with Ctrl-C.`);
     return;
   }
   if (cmd === "inspect") {

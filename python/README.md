@@ -8,7 +8,7 @@ Nothing is downloaded at install or run time, and there are no Python dependenci
 
 ```sh
 pip install qav-community        # or: pipx install qav-community
-qav demo                         # dashboard at http://127.0.0.1:3219/ with a synthetic sample site
+qav demo                         # synthetic sample site; open the address it prints
 qav serve                        # dashboard for your own sites
 qav --version
 ```

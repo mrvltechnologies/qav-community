@@ -35,9 +35,9 @@ async function listenSample(preferred) {
  * Start the app plus the sample site. The sample project is a single, flagged record: if the sample
  * site comes up on a different port next time, that record follows it instead of a duplicate appearing.
  */
-export async function startDemo({ dataDir, port = 3219, samplePort = 3220 }) {
+export async function startDemo({ dataDir, port = 3219, portFallback = false, samplePort = 3220 }) {
   const site = await listenSample(samplePort);
-  const app = await createApp({ dataDir, port, allowPrivateHosts: ["127.0.0.1"] });
+  const app = await createApp({ dataDir, port, portFallback, allowPrivateHosts: ["127.0.0.1"] }).catch(async (e) => { await new Promise((r) => site.server.close(r)); throw e; });
   const url = `http://127.0.0.1:${site.port}/`;
   const data = await app.store.read();
   let project = Object.values(data.projects).find((p) => p.sample);

@@ -18,7 +18,7 @@ cd qav-community
 npm run demo
 ```
 
-Open the address it prints (default <http://127.0.0.1:3219/>), select **Greenleaf (synthetic sample)** and click **Inspect site**. The demo starts a small synthetic website on your loopback interface and a synthetic Search Console export. You will see:
+Open the address it prints (the first free port from 3219, or the one you give with `--port`), select **Greenleaf (synthetic sample)** and click **Inspect site**. The demo starts a small synthetic website on your loopback interface and a synthetic Search Console export. You will see:
 
 - **Source health**: crawl and imported Search Console data, each `ok`, `partial` or `failed`, with reasons.
 - **Opportunities** ranked by a transparent score (`impact × (0.5 + 0.5×confidence) × effort`), such as a `noindex` page that still receives impressions, or a page two ranking with an easy title fix.
