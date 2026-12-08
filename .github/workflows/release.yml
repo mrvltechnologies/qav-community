@@ -1,0 +1,196 @@
+# Protected release: builds the npm package and the Python launcher from one commit, attests them, publishes both
+# through registry trusted publishing (no stored tokens), then creates the signed tag and GitHub release.
+# Run manually (workflow_dispatch) from main. Publishing jobs wait for approval in the `npm` and `pypi` environments.
+name: Release
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: qav-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'mrvltechnologies/qav-community' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Check version synchronisation
+        id: v
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node tools/check-versions.mjs
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$(node -p "require('./package.json').version")" >/dev/null; then echo "tag already exists; bump the version"; exit 1; fi
+      - name: Test
+        run: |
+          node --test
+          node tools/smoke.mjs
+      - name: Build npm package and Python distributions
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          npm pack --pack-destination dist
+          python python/bundle.py
+          python -m pip install 'build==1.3.0' 'twine==6.2.0' 'setuptools==80.9.0' 'wheel==0.45.1'
+          (cd python && python -m build --no-isolation --outdir ../dist)
+          python -m twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Inspect package contents
+        run: node tools/check-package-contents.mjs dist
+      - name: Install each artefact into a clean location and run the sample journey
+        run: |
+          set -euo pipefail
+          V=$(node -p "require('./package.json').version")
+          W=$(mktemp -d)
+          (cd "$W" && npm init -y >/dev/null && npm install --no-audit --no-fund "$GITHUB_WORKSPACE/dist/mrvltechnologies-qav-community-$V.tgz")
+          QAV_SMOKE_CMD="[\"$W/node_modules/.bin/qav\"]" node tools/smoke.mjs
+          python -m venv "$W/v"
+          "$W/v/bin/pip" install --no-deps dist/qav_community-$V-py3-none-any.whl
+          QAV_SMOKE_CMD="[\"$W/v/bin/qav\"]" node tools/smoke.mjs
+          "$W/v/bin/pip" install --no-deps --force-reinstall dist/qav_community-$V.tar.gz
+          QAV_SMOKE_CMD="[\"$W/v/bin/qav\"]" node tools/smoke.mjs
+      - name: Record digests
+        run: |
+          (cd dist && sha256sum * > ../SHA256SUMS)
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: distributions
+          path: |
+            dist/
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributions
+          path: release-assets
+      - run: cd release-assets && sha256sum -c ../release-assets/SHA256SUMS --ignore-missing
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: release-assets/dist/*
+  publish-npm:
+    needs: attest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@mrvltechnologies/qav-community
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributions
+          path: release-assets
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish with npm trusted publishing and provenance
+        run: |
+          set -euo pipefail
+          cd release-assets && sha256sum -c SHA256SUMS --ignore-missing
+          npm install -g npm@11.6.2
+          npm publish dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
+  publish-pypi:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/qav-community/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributions
+          path: release-assets
+      - run: |
+          cd release-assets && sha256sum -c SHA256SUMS --ignore-missing
+          mkdir ../pypi-dist && cp dist/*.whl dist/*.tar.gz ../pypi-dist/
+      - name: Publish to PyPI with signed attestations
+        uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b
+        with:
+          packages-dir: pypi-dist/
+          attestations: true
+  release:
+    needs: [build, publish-pypi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributions
+          path: release-assets
+      - name: Verify both registries serve this version
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            n=$(curl -fsS "https://registry.npmjs.org/@mrvltechnologies%2fqav-community/$VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["version"], "provenance" if d.get("dist",{}).get("attestations") else "NO-PROVENANCE")' || true)
+            p=$(curl -fsS "https://pypi.org/pypi/qav-community/$VERSION/json" | python3 -c 'import json,sys;print(json.load(sys.stdin)["info"]["version"])' || true)
+            echo "attempt $i npm=[$n] pypi=[$p]"
+            if [ "$n" = "$VERSION provenance" ] && [ "$p" = "$VERSION" ]; then ok=1; break; fi
+            sleep 10
+          done
+          test "${ok:-0}" = 1
+      - name: Install digest-pinned Sigstore gitsign
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 'https://github.com/sigstore/gitsign/releases/download/v0.18.0/gitsign_0.18.0_linux_amd64' -o "$RUNNER_TEMP/gitsign"
+          echo "2bc625472a08fea3bb6a57982c7d8b4978d1032251d305ceef3bf2ded0ca4483  $RUNNER_TEMP/gitsign" | sha256sum -c -
+          chmod 0755 "$RUNNER_TEMP/gitsign"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Sign tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITSIGN_TOKEN_PROVIDER: github-actions
+          GITSIGN_REKOR_MODE: offline
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local user.name 'QAV release automation'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config --local gpg.x509.program gitsign
+          git config --local gpg.format x509
+          gh auth setup-git
+          git tag -s "$TAG" "$GITHUB_SHA" -m "QAV Community $VERSION"
+          gitsign verify-tag "$TAG" --certificate-identity "https://github.com/mrvltechnologies/qav-community/.github/workflows/release.yml@refs/heads/main" --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh release create "$TAG" release-assets/dist/* release-assets/SHA256SUMS --verify-tag --title "QAV Community $VERSION" --notes "npm: https://www.npmjs.com/package/@mrvltechnologies/qav-community/v/$VERSION
+          PyPI: https://pypi.org/project/qav-community/$VERSION/
+          Install: npm install -g @mrvltechnologies/qav-community  |  pip install qav-community (Node.js 20+ required). See CHANGELOG.md."

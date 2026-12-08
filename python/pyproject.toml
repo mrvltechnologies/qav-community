@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qav-community"
+version = "0.1.1"
+description = "Python launcher for QAV Community: self-hosted SEO intelligence (requires Node.js 20+)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "MRVL Technologies" }]
+keywords = ["seo", "self-hosted", "search-console", "technical-seo", "website-audit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: JavaScript",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+# No Python dependencies. The application itself is the bundled Node.js program; Node.js 20+ must be installed.
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/mrvltechnologies/qav-community"
+Issues = "https://github.com/mrvltechnologies/qav-community/issues"
+Security = "https://github.com/mrvltechnologies/qav-community/security"
+
+[project.scripts]
+qav = "qav_community.cli:main"
+qav-community = "qav_community.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qav_community = ["app/**/*"]

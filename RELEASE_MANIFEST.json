@@ -1,11 +1,11 @@
 {
-  "name": "qav-community",
-  "version": "0.1.0",
+  "name": "@mrvltechnologies/qav-community",
+  "version": "0.1.1",
   "generated_for": "public release allowlist: only files listed here are published",
   "license": "Apache-2.0",
   "runtime_dependencies": [],
   "history": "clean: single root commit, no inherited Git history",
-  "file_count": 48,
+  "file_count": 57,
   "files": [
     {
       "path": ".env.example",
@@ -18,14 +18,19 @@
       "sha256": "7ea1384aad3fd7b339deb2687aa552c56c0aeb7b1a811bbd69a40d530c9dfa50"
     },
     {
+      "path": ".github/workflows/release.yml",
+      "bytes": 8708,
+      "sha256": "8ae1a4b243c96def1a80359c6ec036b3a3327ca5157804df6251af526cc1f4f1"
+    },
+    {
       "path": ".gitignore",
-      "bytes": 92,
-      "sha256": "7c2a508b3b7eda6cc8ca2282b5c38239ec4fc22f60395df258e7c58a812853af"
+      "bytes": 212,
+      "sha256": "2d152f8b0330dc10875d6bb4d09fbd48e58b0706201241ffc7a8ed2ef299fe9c"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 639,
-      "sha256": "12d28af91cf3ba14680cab872f462fa128695e51b6503553fbd1c3f06a0b98c4"
+      "bytes": 985,
+      "sha256": "08fa3b9473448758680f8ec434cfaedfe04eb3bbec5317cde3582dc1cfa36881"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -54,8 +59,8 @@
     },
     {
       "path": "bin/qav.mjs",
-      "bytes": 3444,
-      "sha256": "134e964b8198084618f1fb6989a069d07bce4fc073223595a347d00770a382f9"
+      "bytes": 3609,
+      "sha256": "3a17b5ffa1417682b143c3f0580af2b87b9e7e1069e7cc47416f3cc6739e783e"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -109,8 +114,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 789,
-      "sha256": "b198acf228f34e5326603a018ff6a8614dcd41e132e91acf95eace334fca0d90"
+      "bytes": 1197,
+      "sha256": "f3a35efb48ff8c0e8e8fb93826a91a727346b1eb11ac624b36802c510727ddda"
     },
     {
       "path": "public/app.js",
@@ -126,6 +131,36 @@
       "path": "public/styles.css",
       "bytes": 3686,
       "sha256": "d32d5ef4b7022a0e8bc92e381d7d50e09f4ba8a769cbf6cddb95aaeed0fdf638"
+    },
+    {
+      "path": "python/README.md",
+      "bytes": 1028,
+      "sha256": "4b332ebbb703387e435beac9ab0e1058721efb958152e66d5cd69730eb7b4d8f"
+    },
+    {
+      "path": "python/bundle.py",
+      "bytes": 1616,
+      "sha256": "1ebad8f43106bc4379bd00422a3e371c0946eeddaee5870ddf32ae86fb3d6dfc"
+    },
+    {
+      "path": "python/pyproject.toml",
+      "bytes": 1342,
+      "sha256": "bfa18367084e93d1134b5dc6ce32dde979084124115274b5c5f6d7a7cd1a4ea0"
+    },
+    {
+      "path": "python/src/qav_community/__init__.py",
+      "bytes": 111,
+      "sha256": "184de30a0c852b85702aa201b9df1ee2eeec3c1a9578ee1eb5d5a81d62debe2b"
+    },
+    {
+      "path": "python/src/qav_community/__main__.py",
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "python/src/qav_community/cli.py",
+      "bytes": 1589,
+      "sha256": "6cf6ce9a63aaedeeca290646a85272ef43cb0fa5a04fc7bf1443059a9caa829f"
     },
     {
       "path": "qav.config.example.json",
@@ -219,8 +254,8 @@
     },
     {
       "path": "test/leak-guard.test.mjs",
-      "bytes": 3003,
-      "sha256": "4893fd73f30161319f49466a43024e831fd8bb2a38fdcbfe2a1a7e8384e7a5a7"
+      "bytes": 3211,
+      "sha256": "8141e2a25395eb558ca1eddc9cffb1721dc638f2ac42d298c7f52c5a7d4444bf"
     },
     {
       "path": "test/security-release.test.mjs",
@@ -233,14 +268,24 @@
       "sha256": "47bdc1510996771d46bad7ebeb15d3cc8f810c229cfaa7020c709a58bd3cd7ae"
     },
     {
+      "path": "tools/check-package-contents.mjs",
+      "bytes": 991,
+      "sha256": "84a84e35a3e5bb99a8b56c4c31559850da23973ac68c16868d9bb0dc0ae79518"
+    },
+    {
+      "path": "tools/check-versions.mjs",
+      "bytes": 802,
+      "sha256": "21b01d58d804b6d8ec36c5537baaa48fe3e33821e578b1a9dbf3da06ba34c9a1"
+    },
+    {
       "path": "tools/manifest.mjs",
-      "bytes": 1600,
-      "sha256": "8ffce0ab20b3f014f3994b54aab20a2fa5b2b6e0f0d7ee210b8e8b278a881bc6"
+      "bytes": 1515,
+      "sha256": "847e0eb747ee2b74e171b02fe0cda8885ccd7cd3cef2f80e8892d83dc03136d6"
     },
     {
       "path": "tools/smoke.mjs",
-      "bytes": 4376,
-      "sha256": "7d5fe85124fcc297b90bb59ab24fbd6417b649304bfafc347f90831e36f1223c"
+      "bytes": 4592,
+      "sha256": "74cf7aa40c6a9fd47cad2c16b538b596dac3e69e90424dc748df895afc9e7a53"
     },
     {
       "path": "tools/test-helpers.mjs",

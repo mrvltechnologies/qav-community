@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { createApp } from "../src/server.mjs";
 import { startDemo } from "../src/demo.mjs";
@@ -31,6 +32,7 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cmd = args._[0];
+  if (args.version || cmd === "version") return console.log(createRequire(import.meta.url)("../package.json").version);
   if (!cmd || args.help) return console.log(HELP);
   let cfg = {};
   if (args.config) cfg = JSON.parse(await readFile(args.config, "utf8"));

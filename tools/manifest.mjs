@@ -1,27 +1,19 @@
 // Generates RELEASE_MANIFEST.json: the exact allowlist of publishable files with SHA-256 hashes.
 // Anything not in this list is not part of the release. Run: node tools/manifest.mjs
-import { readdir, readFile, writeFile, stat } from "node:fs/promises";
-import { join, relative, dirname } from "node:path";
+import { readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP = new Set(["node_modules", ".git", ".claude", "data", "data-demo"]);
-const SKIP_FILES = new Set(["RELEASE_MANIFEST.json", ".DS_Store"]);
 
-async function* walk(dir) {
-  for (const name of (await readdir(dir)).sort()) {
-    if (SKIP.has(name) || SKIP_FILES.has(name)) continue;
-    const p = join(dir, name);
-    if ((await stat(p)).isDirectory()) yield* walk(p);
-    else yield p;
-  }
-}
-
+// The publishable set is exactly what git would track: tracked plus untracked-but-not-ignored files.
+const listed = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean).filter((f) => f !== "RELEASE_MANIFEST.json").sort();
 const files = [];
-for await (const f of walk(ROOT)) {
-  const buf = await readFile(f);
-  files.push({ path: relative(ROOT, f), bytes: buf.length, sha256: createHash("sha256").update(buf).digest("hex") });
+for (const rel of listed) {
+  const buf = await readFile(join(ROOT, rel));
+  files.push({ path: rel, bytes: buf.length, sha256: createHash("sha256").update(buf).digest("hex") });
 }
 const pkg = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8"));
 const manifest = {

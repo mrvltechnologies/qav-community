@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-08
+Packaging release; the application is unchanged apart from `qav --version`.
+- npm package `@mrvltechnologies/qav-community` (CLI `qav`) and Python launcher `qav-community` (bundles the same Node.js app; Node.js 20+ required).
+- Protected release workflow with trusted publishing and build provenance; version-sync check.
+
 ## 0.1.0 — 2026-12-08
 First public release.
 - Local dashboard and CLI; project registration; safe crawler (SSRF guard incl. IPv6 forms and redirects, robots.txt, size/time limits).

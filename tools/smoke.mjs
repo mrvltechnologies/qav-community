@@ -14,7 +14,9 @@ const ok = (name, cond, detail = "") => { checks.push({ name, pass: Boolean(cond
 
 function start() {
   return new Promise((res, rej) => {
-    const child = spawn(process.execPath, [join(root, "bin/qav.mjs"), "demo", "--data", dataDir, "--port", "0"], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, QAV_LLM_API_KEY: "" } });
+    // QAV_SMOKE_CMD (JSON array) lets release checks run the same journey against an installed package.
+    const cmd = process.env.QAV_SMOKE_CMD ? JSON.parse(process.env.QAV_SMOKE_CMD) : [process.execPath, join(root, "bin/qav.mjs")];
+    const child = spawn(cmd[0], [...cmd.slice(1), "demo", "--data", dataDir, "--port", "0"], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, QAV_LLM_API_KEY: "" } });
     let out = "";
     const timer = setTimeout(() => rej(new Error("server did not start: " + out)), 15000);
     child.stdout.on("data", (d) => { out += d; const m = out.match(/running at (http:\/\/127\.0\.0\.1:\d+\/)/); if (m) { clearTimeout(timer); res({ child, url: m[1] }); } });

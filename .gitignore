@@ -7,3 +7,11 @@ data/
 credentials*.json
 *.pem
 .claude/
+python/src/qav_community/app/
+python/LICENSE
+python/NOTICE.md
+python/dist/
+python/build/
+*.egg-info/
+__pycache__/
+*.tgz

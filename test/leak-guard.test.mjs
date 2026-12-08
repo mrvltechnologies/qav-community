@@ -5,7 +5,7 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP = new Set(["node_modules", ".git", "data", "data-demo", "test"]);
+const SKIP = new Set(["node_modules", ".git", "data", "data-demo", "test", "dist", "build"]);
 
 async function* walk(dir) {
   for (const name of await readdir(dir)) {
@@ -23,7 +23,7 @@ const FORBIDDEN = [
   /\/Users\/[A-Za-z0-9_-]+/,
 ];
 
-const PUBLISHER_DOCS = new Set(["src/edition.mjs", "README.md", "SECURITY.md", "CONTRIBUTING.md", "docs/COMPARISON.md", "docs/ARCHITECTURE.md", "NOTICE.md", "CHANGELOG.md", "package.json", ".github/PULL_REQUEST_TEMPLATE.md"]);
+const PUBLISHER_DOCS = new Set(["src/edition.mjs", "README.md", "SECURITY.md", "CONTRIBUTING.md", "docs/COMPARISON.md", "docs/ARCHITECTURE.md", "NOTICE.md", "CHANGELOG.md", "package.json", ".github/workflows/release.yml", "python/NOTICE.md", "python/README.md", "python/pyproject.toml", "python/src/qav_community/app/package.json", "python/src/qav_community/app/src/edition.mjs", ".github/PULL_REQUEST_TEMPLATE.md"]);
 const COMPANY_NAME = [FORBIDDEN[0], FORBIDDEN[1], FORBIDDEN[2]];
 
 test("the public package contains no private MRVL names, infrastructure ids, credential shapes or local paths", async () => {
