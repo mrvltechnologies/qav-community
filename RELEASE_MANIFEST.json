@@ -19,8 +19,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "bytes": 8839,
-      "sha256": "16a00aa4e5d6944a08b8cbad95adbea8d2b15cf94b1fe8fe67d4a68978fca1a7"
+      "bytes": 8832,
+      "sha256": "9951a56a3c342687749b2c634aaf63af95ad22ee01dc951369dc0515722e43a6"
     },
     {
       "path": ".gitignore",

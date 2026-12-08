@@ -87,7 +87,7 @@ jobs:
         with:
           name: distributions
           path: release-assets
-      - run: cd release-assets && sha256sum -c ../release-assets/SHA256SUMS --ignore-missing
+      - run: cd release-assets/dist && sha256sum -c ../SHA256SUMS
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
         with:
           subject-path: release-assets/dist/*
@@ -113,7 +113,7 @@ jobs:
       - name: Stage with npm trusted publishing and provenance
         run: |
           set -euo pipefail
-          cd release-assets && sha256sum -c SHA256SUMS --ignore-missing
+          cd release-assets/dist && sha256sum -c ../SHA256SUMS && cd ../..
           npm install -g npm@12.2.3
           # Staged publish: the trusted publisher may only stage; the maintainer approves it on npmjs.com (proof of presence).
           npm stage publish dist/mrvltechnologies-qav-community-*.tgz --access public --provenance
@@ -133,8 +133,8 @@ jobs:
           name: distributions
           path: release-assets
       - run: |
-          cd release-assets && sha256sum -c SHA256SUMS --ignore-missing
-          mkdir ../pypi-dist && cp dist/*.whl dist/*.tar.gz ../pypi-dist/
+          (cd release-assets/dist && sha256sum -c ../SHA256SUMS)
+          mkdir pypi-dist && cp release-assets/dist/*.whl release-assets/dist/*.tar.gz pypi-dist/
       - name: Publish to PyPI with signed attestations
         uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b
         with:
