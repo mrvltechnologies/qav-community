@@ -6,7 +6,7 @@ QAV Community is a self-hosted SEO intelligence app from MRVL Technologies. It c
 
 It runs on your machine. No account, no cloud service, no telemetry, no database to install, **no npm dependencies**.
 
-> **Status: 0.1.0, first public release.** Licensed under [Apache-2.0](LICENSE). It is early software: read [Limitations](#limitations-and-privacy) before relying on it.
+> **Status: 0.1.2, public Community release.** Licensed under [Apache-2.0](LICENSE). It is early software: read [Limitations](#limitations-and-privacy) before relying on it.
 
 ## Install
 
