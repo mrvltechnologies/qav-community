@@ -2,6 +2,8 @@
 
 **SEO intelligence that remembers what worked.** Understand your website, investigate opportunities, approve improvements and learn from the results. Open source, self-hostable and optionally AI-powered.
 
+Website: [mrvltechnologies.com/qav](https://mrvltechnologies.com/qav)
+
 QAV Community is a self-hosted SEO intelligence app from MRVL Technologies. It crawls your site, reads your Search Console data, scores opportunities with transparent deterministic rules, and shows each finding with the exact evidence behind it. You review, approve or reject, and record what you did. Later you compare matched before/after windows.
 
 It runs on your machine. No account, no cloud service, no telemetry, no database to install, **no npm dependencies**.
